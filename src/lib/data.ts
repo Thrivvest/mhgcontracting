@@ -355,7 +355,7 @@ export const services: Service[] = [
     name: "Bathroom Renovations",
     slug: "bathroom-renovations",
     description:
-      "MHG Contracting remodels bathrooms around Hamilton, NJ, from powder rooms to primary baths with walk-in showers, heated floors and double vanities. The parts you never see decide how long a bathroom lasts: the shower waterproofing, the slope to the drain and a fan that vents outside. Every bathroom starts with a free visit to your home and a written estimate. For what bathroom remodels cost, see the bathroom cost guide.",
+      "MHG Contracting is a family-owned bathroom remodeling company based in Hamilton, NJ, handling everything from powder rooms to primary baths with walk-in showers, heated floors and double vanities. The parts you never see decide how long a bathroom lasts: the shower waterproofing, the slope to the drain and a fan that vents outside. Every bathroom starts with a free visit to your home and a written estimate. For what bathroom remodels cost, see the bathroom cost guide.",
     shortDescription:
       "From powder rooms to primary baths with walk-in showers, built by a family-owned contractor in Hamilton.",
     seoTitle: "Bathroom Remodeling NJ | Hamilton Bathroom Contractor | MHG",
@@ -425,6 +425,11 @@ export const services: Service[] = [
         question: "Do you remodel bathrooms in my town?",
         answer:
           "MHG works within about 25 minutes of Hamilton: Hamilton, Princeton, West Windsor, Lawrenceville, Ewing, Hopewell, Pennington, Robbinsville and East Windsor in Mercer County, Plainsboro in Middlesex County, and Yardley, PA. Call (609) 712-2474.",
+      },
+      {
+        question: "Is MHG a local bathroom remodeling company or a franchise?",
+        answer:
+          "MHG Contracting is a family-owned bathroom remodeling company based in Hamilton, not a national chain. The same team that visits your home for the free estimate manages the job through the permit, the build and the final walkthrough.",
       },
     ],
   },
