@@ -56,11 +56,11 @@ const notOurPrices = (what: string) =>
 export const GUIDES: Record<string, BlogPost> = {
   "bathroom-remodel-cost": {
     slug: "bathroom-remodel-cost",
-    seoTitle: `Bathroom Remodel Cost in NJ (2026): Houzz Median ${k(HOUZZ.bathSmall.median)} to ${k(HOUZZ.bathLarge.median)} | MHG`,
+    seoTitle: `Bathroom Remodel Cost in NJ (2026): Houzz ${k(HOUZZ.bathSmall.median)} to ${k(HOUZZ.bathLarge.median)}`,
     title: "What Does a Bathroom Remodel Cost in NJ? (2026)",
     date: "September 28, 2026",
     excerpt: "What published surveys say a bathroom remodel costs near Hamilton, what moves the price in an older Mercer County house, and how permits and timing work.",
-    metaDescription: `What a bathroom remodel costs in NJ: Houzz 2026 median of ${k(HOUZZ.bathSmall.median)} to ${k(HOUZZ.bathLarge.median)} for a major primary bath, plus permits, timing and what moves the price. Free estimates.`,
+    metaDescription: `What a bathroom remodel costs in NJ: Houzz 2026 median of ${k(HOUZZ.bathSmall.median)} to ${k(HOUZZ.bathLarge.median)} for a major primary bath, plus permits, timing and price factors. Free estimates.`,
     category: "Bathroom",
     readTime: "6 min read",
     sources: ["houzz", "cvv", "acs", "njConstructionOffices", "njPermits", "njOrdinaryMaintenance", "epaRrp"],
@@ -143,11 +143,11 @@ ${PROCESS}
 
   "kitchen-remodel-cost": {
     slug: "kitchen-remodel-cost",
-    seoTitle: `Average Cost of a Kitchen Remodel, 2026: Houzz ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)} | MHG`,
+    seoTitle: `Average Cost of a Kitchen Remodel (2026): Houzz ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)}`,
     title: "What Is the Average Cost of a Kitchen Remodel in New Jersey? (2026)",
     date: "September 28, 2026",
     excerpt: "What published surveys say the average kitchen remodel costs in New Jersey, minor versus major, resale, and what moves the price in an older Central NJ house.",
-    metaDescription: `The average cost of a kitchen remodel: Houzz 2026 median of ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)} for a major remodel, plus resale data, permits and timing. Free estimates in Hamilton.`,
+    metaDescription: `The average cost of a kitchen remodel: Houzz 2026 median of ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)} for a major remodel, plus resale data, permits and timing. Free estimates in NJ.`,
     category: "Kitchen",
     readTime: "7 min read",
     sources: ["houzz", "cvv", "acs", "njConstructionOffices", "njPermits", "njOrdinaryMaintenance", "epaRrp"],
