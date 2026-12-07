@@ -143,11 +143,11 @@ ${PROCESS}
 
   "kitchen-remodel-cost": {
     slug: "kitchen-remodel-cost",
-    seoTitle: `Average Kitchen Remodel Cost in NJ (2026): ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)}`,
-    title: "What's the Average Kitchen Remodel Cost in New Jersey? (2026)",
+    seoTitle: `Average Cost of a Kitchen Remodel, 2026: Houzz ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)} | MHG`,
+    title: "What Is the Average Cost of a Kitchen Remodel in New Jersey? (2026)",
     date: "September 28, 2026",
     excerpt: "What published surveys say the average kitchen remodel costs in New Jersey, minor versus major, resale, and what moves the price in an older Central NJ house.",
-    metaDescription: `Average kitchen remodel cost in NJ: Houzz 2026 medians of ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)} for a major remodel, Middle Atlantic resale data, permits and timing.`,
+    metaDescription: `The average cost of a kitchen remodel: Houzz 2026 median of ${k(HOUZZ.kitchenSmall.median)} to ${k(HOUZZ.kitchenLarge.median)} for a major remodel, plus resale data, permits and timing. Free estimates in Hamilton.`,
     category: "Kitchen",
     readTime: "7 min read",
     sources: ["houzz", "cvv", "acs", "njConstructionOffices", "njPermits", "njOrdinaryMaintenance", "epaRrp"],
