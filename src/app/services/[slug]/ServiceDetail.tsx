@@ -159,6 +159,25 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
         </section>
       )}
 
+      {/* Own project photos (alt text describes what the photo shows) */}
+      {service.gallery && (
+        <section className="pt-16 px-6 lg:px-10">
+          <div className="max-w-[1000px] mx-auto">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-text-primary mb-3">{service.gallery.heading}</h2>
+            <p className="font-body text-text-secondary text-base mb-8">{service.gallery.intro}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {service.gallery.items.map((item) => (
+                <Link key={item.src} href={item.href} className="block group">
+                  <div className="aspect-[3/4] rounded-lg overflow-hidden relative">
+                    <Image src={item.src} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FAQs */}
       {service.faqs.length > 0 && (
         <section className="py-24 md:py-32 px-6 lg:px-10">

@@ -55,6 +55,8 @@ export interface Service {
   headings?: { overview?: string; scope?: string; faqs?: string };
   /** Extra visible sections (HTML, internal links only), rendered after the scope list. */
   sections?: { heading: string; html: string }[];
+  /** Optional photo block after the sections: MHG's own project photos, each linking to its portfolio page. */
+  gallery?: { heading: string; intro: string; items: { src: string; alt: string; href: string }[] };
 }
 
 export interface FAQ {
@@ -373,18 +375,39 @@ export const services: Service[] = [
         html: `<p>MHG Contracting works out of ${business.address.street} in Hamilton and remodels bathrooms within about ${business.radiusMinutes} minutes of the shop. Most of that area is older housing. In Hamilton Township the median home was built in ${HAM_HOUSING.medianYearBuilt}, and ${HAM_HOUSING.pctBuiltBefore1980}% of homes were built before 1980, according to the Census American Community Survey (${HOUSING.years}).</p><p>Age matters for a bathroom. In a house built before 1978, a remodel that disturbs painted surfaces beyond small repair areas falls under the EPA's lead paint rule (40 CFR 745), which sets lead-safe work practices. <a href="/answers/lead-paint-rules-renovation-nj">Read how the lead paint rules apply in NJ</a>, or see <a href="/services/bathroom-renovations/hamilton-nj">bathroom remodeling in Hamilton</a> for the local page.</p>`,
       },
       {
+        heading: "What a bathroom remodel includes",
+        html: `<p>Bathroom projects run from a quick refresh to a full gut, and the words are not used the same way everywhere. The ${HOUZZ_STUDY} counts a "major" primary bath remodel as one that replaces at least the vanity, countertops and toilet. At the small end, New Jersey's Uniform Construction Code treats some work as ordinary maintenance: replacing a faucet, a shower valve or a trap, swapping a fixture for a similar one when the piping arrangement does not change, laying new flooring, and replacing bathroom accessories (N.J.A.C. 5:23-2.7).</p><p>A full remodel goes further: tile showers and tub surrounds, a new vanity, glass enclosures, lighting, ventilation and, in many houses, a changed layout. The list above under "What a bathroom remodel with MHG covers" breaks the work into its parts. Moving a drain or a supply line is where a job crosses from maintenance into permit work, which the permit section below explains.</p>`,
+      },
+      {
+        heading: "The order of a bathroom job",
+        html: `<p>With MHG, every bathroom starts the same way, whatever the size:</p><ol><li>A short phone call to hear what you want and set up a visit.</li><li>A first meeting at your house to walk the space.</li><li>A written preconstruction estimate.</li><li>A second pass through the estimate together to settle scope and finishes.</li><li>A deposit, then the final plan, budget and schedule before work starts.</li><li>Week-by-week progress updates while the work is underway.</li><li>A final walkthrough with you before the last payment.</li></ol><p>On the building side, two New Jersey rules set the order. First, it is unlawful to renovate or alter a structure, or to install or alter regulated equipment, without first filing an application with the construction official and getting the permit, unless the work is ordinary maintenance (N.J.A.C. 5:23-2.14). Second, the town inspects during the work, and at the inspections the code lists, construction must stop until the inspection is made (N.J.A.C. 5:23-2.18).</p><p>Timing varies a lot. Primary bathroom projects averaged ${HOUZZ_TIME.primaryBath.plan} months of planning and ${HOUZZ_TIME.primaryBath.build} months of construction across the U.S. in 2025, according to the ${HOUZZ_STUDY}, and those averages include do-it-yourself projects. The <a href="/blog/bathroom-remodel-cost">bathroom remodel cost guide</a> covers timing and what moves the price.</p>`,
+      },
+      {
+        heading: "NJ code items that shape a bathroom layout",
+        html: `<p>A few code items decide where things can go before anyone picks tile. They come from the New Jersey edition of the 2021 International Residential Code (the One- and Two-Family Dwelling Subcode), which sends plumbing questions to the plumbing subcode, N.J.A.C. 5:23-3.15. What follows summarizes each section named. The full text has exceptions, so read the section before relying on it.</p><ul><li><strong>Fixture spacing (R307.1).</strong> Fixtures must be spaced in accordance with Figure 7.3.2 of the plumbing subcode (N.J.A.C. 5:23-3.15), titled "Minimum Fixture Clearances". A layout that moves the toilet, vanity or tub has to be drawn against that figure.</li><li><strong>Ceiling height (R305.1).</strong> Bathrooms and toilet rooms need a ceiling height of at least 6 feet 8 inches. A shower or tub with a showerhead needs at least 6 feet 8 inches of height over an area of at least 30 by 30 inches at the showerhead. Sloped ceilings have their own exception.</li><li><strong>Shower and tub surfaces (R307.2).</strong> Bathtub and shower floors, and walls above tubs with installed shower heads and in shower compartments, must be finished with a nonabsorbent surface. The wall surface must reach at least 6 feet above the floor.</li><li><strong>Ventilation (R303.3).</strong> A bathroom needs windows with at least 3 square feet of glazing, half of it openable. The glazing is not required where artificial light and a local exhaust system are provided, and exhaust air must go directly outdoors. The minimum exhaust rate comes from section M1505.</li></ul>`,
+      },
+      {
+        heading: "Permits for a bathroom remodel in Hamilton Township",
+        html: `<p>Replacing a faucet, a shower valve or a trap, replacing a fixture with a similar one when the piping arrangement does not change, laying new flooring, and replacing a receptacle, switch or light fixture with a like item are ordinary maintenance and need no permit (N.J.A.C. 5:23-2.7). The same section says that addition, alteration, replacement or relocation of water supply, drainage, waste or vent piping, or of electrical wiring, is not ordinary maintenance, although repairing a leak by replacing piping is listed as ordinary. Renovating or altering outside ordinary maintenance requires an application and a permit first (N.J.A.C. 5:23-2.14).</p><p>In Hamilton that application goes to the ${HAM_OFFICE.municipality} construction office at ${HAM_OFFICE.street}, ${HAM_OFFICE.phone} (New Jersey DCA roster, as of ${PERMIT_OFFICES.asOf}). Once work starts, the town performs a requested inspection within three business days (N.J.A.C. 5:23-2.18). See <a href="/answers/building-permit-time-hamilton-nj">how long a permit takes in Hamilton</a>.</p>`,
+      },
+      {
         heading: "What a bathroom remodel costs in NJ",
-        html: `<p>It depends on the scope. Counting everything from a refresh to a full gut, the median spend on a primary bathroom was ${money(HOUZZ_ROOM_MEDIAN.primaryBath)} and on a guest bathroom ${money(HOUZZ_ROOM_MEDIAN.guestBath)} in ${HOUZZ_YEAR}, according to the ${HOUZZ_STUDY} (Houzz). For a major primary bath remodel, where at least the vanity, countertops and toilet are replaced, the medians were ${money(HOUZZ.bathSmall.median)} under 100 square feet and ${money(HOUZZ.bathLarge.median)} for larger rooms.</p><p>Closer to home, a midrange bathroom remodel costs about ${money(CVV.bath.jobCost)} in the Middle Atlantic region and recoups about ${CVV.bath.recouped}% of that at resale, ${CVV_CITE}. MHG prices every bathroom after a free visit to your home. The <a href="/blog/bathroom-remodel-cost">bathroom remodel cost guide</a> covers what moves the number, and <a href="/answers/remodel-resale-value-nj">this answer</a> compares resale payback across projects.</p>`,
+        html: `<p>It depends on the scope. Counting everything from a refresh to a full gut, the median spend on a primary bathroom was ${money(HOUZZ_ROOM_MEDIAN.primaryBath)} and on a guest bathroom ${money(HOUZZ_ROOM_MEDIAN.guestBath)} in ${HOUZZ_YEAR}, according to the ${HOUZZ_STUDY} (Houzz). For a major primary bath remodel, where at least the vanity, countertops and toilet are replaced, the medians were ${money(HOUZZ.bathSmall.median)} under 100 square feet and ${money(HOUZZ.bathLarge.median)} for larger rooms.</p><p>Closer to home, a midrange bathroom remodel costs about ${money(CVV.bath.jobCost)} in the Middle Atlantic region and recoups about ${CVV.bath.recouped}% of that at resale, ${CVV_CITE}. MHG prices every bathroom after a free visit to your home. The <a href="/blog/bathroom-remodel-cost">bathroom remodel cost guide</a> covers what moves the number, and <a href="/answers/remodel-resale-value-nj">this answer</a> compares resale payback across projects.</p><p>What drives the price of a bathroom, as the cost guide explains it:</p><ul><li><strong>Size and layout.</strong> Keeping the toilet, tub and sink where they are is the cheapest path. Moving a drain means new plumbing and a permit.</li><li><strong>How much tile.</strong> A tiled floor and tub surround costs far less than floor-to-ceiling tile, a curbless shower and a built-in niche or bench.</li><li><strong>The shower system.</strong> A single valve and showerhead is one price. A rain head, handheld and body sprays, plus frameless glass, is another.</li><li><strong>Fixtures and vanity.</strong> A stock vanity and a custom one with a stone top can differ by thousands on their own.</li><li><strong>What is behind the walls.</strong> In an older house, opening a wall can turn up work nobody could see at the estimate.</li></ul>`,
       },
       {
         heading: "Walk-in showers, tubs and accessible layouts",
         html: `<p>The work runs from tile showers and tub surrounds to freestanding tubs, frameless glass enclosures and accessible layouts. Walk-in showers are the most common ask; <a href="/blog/walk-in-shower-installation-nj">walk-in shower installation in NJ</a> covers the options. Whatever the finish, the parts behind the tile decide how long it lasts: waterproofing under the shower, slope to the drain and a fan that vents outside.</p>`,
       },
-      {
-        heading: "Permits for a bathroom remodel in Hamilton Township",
-        html: `<p>Swapping a vanity, toilet or faucet in the same spot is ordinary maintenance and needs no permit (N.J.A.C. 5:23-2.7). Moving a drain, adding a circuit or changing the layout needs a construction permit (N.J.A.C. 5:23-2.14). In Hamilton that goes to the ${HAM_OFFICE.municipality} construction office at ${HAM_OFFICE.street}, ${HAM_OFFICE.phone} (New Jersey DCA roster, as of ${PERMIT_OFFICES.asOf}). Once work starts, the town performs a requested inspection within three business days (N.J.A.C. 5:23-2.18). See <a href="/answers/building-permit-time-hamilton-nj">how long a permit takes in Hamilton</a>.</p>`,
-      },
     ],
+    gallery: {
+      heading: "Bathrooms MHG has remodeled",
+      intro: "Photos from MHG's own bathroom projects. See each full project in the portfolio.",
+      items: [
+        { src: "/images/projects/bath-01-1.jpg", alt: "Walk-in shower with dark green square wall tile, a brass rain showerhead and handheld sprayer, a tiled ledge and a glass door, with a double vanity in the background", href: "/portfolio/spa-inspired-master-bath" },
+        { src: "/images/projects/bath-02-1.jpg", alt: "Bathroom with a tub and sliding glass door, a wood-look wall, a double-sink oak vanity with black faucets, a backlit mirror and dark floor tile", href: "/portfolio/contemporary-guest-bath" },
+        { src: "/images/projects/bath-03-3.jpg", alt: "Large shower with speckled white wall tile over dark lower tile, a lit wall niche, a ceiling rain head, a handheld sprayer and a small-tile floor with a square drain", href: "/portfolio/luxury-primary-bath-retreat" },
+      ],
+    },
     icon: "bathroom",
     costGuideSlug: "bathroom-remodel-cost",
     costGuideLabel: "See what bathroom remodels cost in NJ",
@@ -409,7 +432,22 @@ export const services: Service[] = [
       {
         question: "Do I need a permit for a bathroom remodel?",
         answer:
-          "A like-for-like fixture swap is ordinary maintenance under N.J.A.C. 5:23-2.7. Moving a drain, adding circuits or changing the layout needs a construction permit.",
+          "Not for replacing a faucet, shower valve, trap or a similar fixture with no change to the piping, or for new flooring: those are ordinary maintenance under N.J.A.C. 5:23-2.7. Relocating drain, supply or vent piping, or electrical wiring, is not ordinary maintenance, and renovating or altering beyond it needs a construction permit first (N.J.A.C. 5:23-2.14).",
+      },
+      {
+        question: "What ventilation does a bathroom need in NJ?",
+        answer:
+          "Under section R303.3 of the New Jersey edition of the International Residential Code, a bathroom needs windows with at least 3 square feet of glazing, half of it openable, unless artificial light and a local exhaust system are provided. Exhaust air must go directly outdoors.",
+      },
+      {
+        question: "How high does the ceiling need to be over a shower?",
+        answer:
+          "Section R305.1 of the New Jersey edition of the International Residential Code asks for at least 6 feet 8 inches over an area of at least 30 by 30 inches at the showerhead. Bathrooms also need a ceiling height of at least 6 feet 8 inches, with an exception for sloped ceilings.",
+      },
+      {
+        question: "What happens first when I call MHG about a bathroom?",
+        answer:
+          "A short phone call to hear what you want, then a first meeting at your house to walk the space and a written preconstruction estimate. The estimate is free.",
       },
       {
         question: `Is ${money(BATH_BUDGET_QUESTION)} enough to remodel a bathroom?`,

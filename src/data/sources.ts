@@ -39,10 +39,17 @@ export const SOURCES = {
   },
   njResidentialCode: {
     id: 'njResidentialCode',
-    title: 'International Residential Code 2021, New Jersey Edition: R303.3 bathroom ventilation, R305 ceiling height, R310 emergency escape and rescue openings',
+    title: 'International Residential Code 2021, New Jersey Edition: R303.3 bathroom ventilation, R305 ceiling height, R307 toilet, bath and shower spaces, R310 emergency escape and rescue openings',
     publisher: 'International Code Council / N.J. Uniform Construction Code',
     url: 'https://up.codes/viewer/new_jersey/irc-2021/chapter/3/building-planning',
-    checked: '2026-09-26',
+    checked: '2026-12-14',
+  },
+  njPlumbingSubcode: {
+    id: 'njPlumbingSubcode',
+    title: 'N.J.A.C. 5:23-3.15, Plumbing subcode (the New Jersey edition of the residential code sends plumbing requirements here)',
+    publisher: 'New Jersey Uniform Construction Code',
+    url: 'https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-5-23-3-15',
+    checked: '2026-12-14',
   },
   njHicInsurance: {
     id: 'njHicInsurance',

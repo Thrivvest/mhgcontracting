@@ -162,6 +162,11 @@ export default function AreaPageContent({ page }: AreaPageContentProps) {
               {service?.costGuideSlug ? `${serviceNoun(page.serviceSlug)} cost guide` : `${page.serviceName.toLowerCase()} page`}
             </Link>
             , or see <Link href="/portfolio" className="text-primary font-semibold hover:underline">past projects</Link>.
+            {page.serviceSlug === "bathroom-renovations" && (
+              <>
+                {" "}The <Link href="/services/bathroom-renovations" className="text-primary font-semibold hover:underline">bathroom remodeling page</Link> covers what a remodel includes, the order of a job and the NJ code items that shape a layout.
+              </>
+            )}
           </p>
         </div>
       </section>
