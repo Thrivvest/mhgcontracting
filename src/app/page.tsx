@@ -1,6 +1,7 @@
 import { pageNode } from "@/lib/schema";
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
+import WinterBlock from "@/components/sections/WinterBlock";
 import PortfolioSlider from "@/components/sections/PortfolioSlider";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import AboutTeaser from "@/components/sections/AboutTeaser";
@@ -39,6 +40,7 @@ export default function HomePage() {
       />
       <main>
         <Hero />
+        <WinterBlock />
         <PortfolioSlider />
         <FeaturedProjects />
         <AboutTeaser />
