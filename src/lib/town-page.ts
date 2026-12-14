@@ -20,6 +20,7 @@ interface TownInput {
   citySlug: string;
   cityName: string;
   state: string;
+  metaDescription?: string;
 }
 
 const NOUN: Record<string, string> = {
@@ -159,6 +160,7 @@ export function townFaqs(p: TownInput): { faqs: TownFaq[]; sources: Source[] } {
 
 /** Meta description, kept under 155 characters. */
 export function townMeta(p: TownInput): string {
+  if (p.metaDescription) return p.metaDescription;
   const h = townHousing(p.citySlug);
   const base = `${p.serviceName} in ${p.cityName}, ${p.state} from MHG Contracting, a family-owned contractor in Hamilton.`;
   const extra = h ? ` ${h.pctBuiltBefore1980}% of ${p.cityName} homes predate 1980.` : "";
