@@ -12,6 +12,7 @@ export const CITATION_PATTERNS: [RegExp, SourceId][] = [
   [/5:23-2\.15\b/, "njPermitApplication"],
   [/5:23-2\.16\b/, "njPermitReview"],
   [/5:23-2\.18\b/, "njInspections"],
+  [/5:23-3\.15\b/, "njPlumbingSubcode"],
   [/13:45A-16\.2\b/, "njHomeImprovementPractices"],
   [/56:8-13[8]\b|56:8-144\b/, "njHicRegistration"],
   [/56:8-142\b/, "njHicInsurance"],

@@ -111,7 +111,7 @@ ${housingTable(MERCER_TOWNS, `Housing age near Hamilton (Census ${HOUSING.releas
 <h2>How MHG prices your bathroom</h2>
 <p>MHG Contracting is a family-owned contractor at ${business.address.street} in Hamilton. Every bathroom gets a free in-home estimate, and the process runs like this:</p>
 ${PROCESS}
-<p>See finished bathrooms in the <a href="/portfolio">portfolio</a>, or read about <a href="/services/bathroom-renovations">bathroom renovations with MHG</a>.</p>
+<p>See finished bathrooms in the <a href="/portfolio">portfolio</a>, read about <a href="/services/bathroom-renovations">bathroom remodeling with MHG</a>, including the NJ code items that shape a layout, or see the <a href="/services/bathroom-renovations/hamilton-nj">Hamilton bathroom page</a>.</p>
 `,
     faqs: [
       {
