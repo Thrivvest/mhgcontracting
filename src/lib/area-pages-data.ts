@@ -16,6 +16,8 @@ export interface AreaPage {
   state: string;
   title: string;
   h1: string;
+  /** Optional hand-written meta description (150 to 160 chars). Overrides the generated one. */
+  metaDescription?: string;
   relatedPortfolioSlugs: string[];
   relatedBlogSlugs: string[];
 }
@@ -154,7 +156,8 @@ export const AREA_PAGES: AreaPage[] = [
     citySlug: "yardley-pa",
     cityName: "Yardley",
     state: "PA",
-    title: "Bathroom Renovations in Yardley, PA | MHG Contracting",
+    title: "Bathroom Remodeling in Yardley, PA | MHG Contracting",
+    metaDescription: "Bathroom remodeling in Yardley, PA from MHG Contracting of Hamilton. 75% of Yardley homes predate 1980. Walk-in showers, tile, vanities. Free estimates.",
     h1: "Bathroom Renovations in Yardley, PA",
     relatedPortfolioSlugs: ["spa-inspired-master-bath", "contemporary-guest-bath"],
     relatedBlogSlugs: ["bathroom-remodel-cost", "choosing-a-contractor"],
@@ -168,7 +171,8 @@ export const AREA_PAGES: AreaPage[] = [
     citySlug: "princeton-nj",
     cityName: "Princeton",
     state: "NJ",
-    title: "Basement Finishing & Remodeling in Princeton, NJ | MHG",
+    title: "Basement Remodeling Company in Princeton, NJ | MHG",
+    metaDescription: "Basement remodeling in Princeton, NJ from MHG Contracting of Hamilton. 64% of Princeton homes predate 1980. Moisture first, then egress. Free estimates.",
     h1: "Basement Finishing & Remodeling in Princeton, NJ",
     relatedPortfolioSlugs: ["entertainment-basement-suite"],
     relatedBlogSlugs: ["basement-finishing-cost", "choosing-a-contractor"],
@@ -212,7 +216,8 @@ export const AREA_PAGES: AreaPage[] = [
     citySlug: "yardley-pa",
     cityName: "Yardley",
     state: "PA",
-    title: "Basement Finishing & Remodeling in Yardley, PA | MHG",
+    title: "Basement Remodeling Company in Yardley, PA | MHG Contracting",
+    metaDescription: "Basement remodeling in Yardley, PA from MHG Contracting of Hamilton. 75% of Yardley homes predate 1980. Moisture work first, then finish. Free estimates.",
     h1: "Basement Finishing & Remodeling in Yardley, PA",
     relatedPortfolioSlugs: ["entertainment-basement-suite", "open-concept-kitchen-living"],
     relatedBlogSlugs: ["basement-finishing-cost", "choosing-a-contractor"],
