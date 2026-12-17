@@ -112,10 +112,6 @@ export default function LeadForm({
   };
 
   const onSubmit = async (data: LeadFormData) => {
-    if (data.website && data.website.trim() !== "") {
-      setIsSubmitted(true);
-      return;
-    }
     if (verifyState !== "verified") {
       setVerifyError("Please confirm you are not a robot.");
       return;
@@ -133,6 +129,7 @@ export default function LeadForm({
           phone: data.phone,
           project_type: data.projectType,
           source,
+          website: data.website || "",
           human_verified: true,
           mouse_events: mouseEventsRef.current,
           verified_at_ms: verifiedAtRef.current ?? 0,
@@ -216,7 +213,7 @@ export default function LeadForm({
   const honeypot = (
     <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px", overflow: "hidden" }}>
       <label htmlFor={`lf-website-${source}`}>Website</label>
-      <input id={`lf-website-${source}`} type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      <input id={`lf-website-${source}`} type="text" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore="true" {...register("website")} />
     </div>
   );
 
