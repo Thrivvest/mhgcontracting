@@ -37,6 +37,12 @@ interface ContactPayload {
   form_duration_ms?: number;
 }
 
+const DROP_ERROR = "We could not confirm your submission. Please try again or call (609) 712-2474.";
+
+function dropped() {
+  return NextResponse.json({ error: DROP_ERROR }, { status: 400 });
+}
+
 const MIN_FORM_FILL_MS = 2500;
 const MIN_MOUSE_EVENTS = 2;
 
@@ -106,16 +112,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
   }
 
-  // Honeypot: any value in `website` = bot. Return success to avoid tipping them off.
+  // Honeypot: any value in `website` = bot. Tell the sender it failed (a real person can retry or call).
   if (body.website && body.website.trim() !== "") {
-    console.log(`[${ROUTE_VERSION}] honeypot triggered, dropping submission silently`);
-    return NextResponse.json({ success: true });
+    console.log(`[${ROUTE_VERSION}] honeypot triggered, dropping submission`);
+    return dropped();
   }
 
   // Timing check: form filled in < 2.5s is almost certainly a bot.
   if (typeof body.form_duration_ms === "number" && body.form_duration_ms < MIN_FORM_FILL_MS) {
     console.log(`[${ROUTE_VERSION}] timing check failed (${body.form_duration_ms}ms), dropping`);
-    return NextResponse.json({ success: true });
+    return dropped();
   }
 
   // Human verification: checkbox clicked + mouse moved + verified before submit.
@@ -126,12 +132,12 @@ export async function POST(req: NextRequest) {
     typeof body.verified_at_ms !== "number" ||
     body.verified_at_ms <= 0
   ) {
-    console.log(`[${ROUTE_VERSION}] human verification missing/invalid, dropping silently`, {
+    console.log(`[${ROUTE_VERSION}] human verification missing/invalid, dropping`, {
       human_verified: body.human_verified,
       mouse_events: body.mouse_events,
       verified_at_ms: body.verified_at_ms,
     });
-    return NextResponse.json({ success: true });
+    return dropped();
   }
 
   // Sanity: verification must happen before submission (verified_at_ms is a wall-clock
@@ -141,8 +147,8 @@ export async function POST(req: NextRequest) {
     const submittedAt = Date.now();
     const verifiedAgo = submittedAt - body.verified_at_ms;
     if (verifiedAgo < 0 || verifiedAgo > body.form_duration_ms + 5000) {
-      console.log(`[${ROUTE_VERSION}] verification timestamp out of window (${verifiedAgo}ms), dropping silently`);
-      return NextResponse.json({ success: true });
+      console.log(`[${ROUTE_VERSION}] verification timestamp out of window (${verifiedAgo}ms), dropping`);
+      return dropped();
     }
   }
 
@@ -151,6 +157,10 @@ export async function POST(req: NextRequest) {
 
   if (!apiKey || !locationId) {
     console.warn("GHL credentials not configured - logging submission only.");
+    if (process.env.NODE_ENV === "production") {
+      console.error("GHL credentials missing in production, submission NOT saved.");
+      return NextResponse.json({ error: DROP_ERROR }, { status: 500 });
+    }
     console.log("Form submission:", body);
     return NextResponse.json({ success: true, mode: "dev" });
   }
