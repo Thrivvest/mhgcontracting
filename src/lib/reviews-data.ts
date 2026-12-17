@@ -33,6 +33,8 @@ export const GOOGLE_REVIEWS: GoogleReview[] = gbp.reviews
     id: r.review_id,
     name: r.author,
     text: excerpt(r.text as string),
-    projectType: `Google review, ${new Date(r.time_created).getFullYear()}`,
+    // Year in New Jersey time on the server and in the browser alike. Local time made a New Year's Day review read
+    // 2022 on the server and 2021 in the browser, a hydration error on the homepage (found 2026-12-17).
+    projectType: `Google review, ${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric" }).format(new Date(r.time_created))}`,
     rating: 5 as const,
   }));
