@@ -15,7 +15,11 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
-const ROUTE_VERSION = "v4-upsert-2026-03-30";
+const ROUTE_VERSION = "v5-no-silent-drops-2026-12-17";
+// A submission we will not save is never answered with "success": the visitor sees an error and our phone
+// number, and the reason is logged with console.error so it shows in Vercel runtime errors (2026-12-17).
+const NOT_CONFIRMED = "We could not confirm your submission. Please try again or call (609) 712-2474.";
+const CLOCK_TOLERANCE_MS = 120000; // phones run a little fast or slow; never drop a lead over clock drift
 const GHL_API_BASE = "https://services.leadconnectorhq.com";
 const GHL_API_VERSION = "2021-07-28";
 const UPSERT_ENDPOINT = `${GHL_API_BASE}/contacts/upsert`;
@@ -106,16 +110,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
   }
 
-  // Honeypot: any value in `website` = bot. Return success to avoid tipping them off.
+  // Honeypot: log only. Phones and password managers autofill hidden fields named "website",
+  // so a filled honeypot is not proof of a bot. The human check below is the gate.
   if (body.website && body.website.trim() !== "") {
-    console.log(`[${ROUTE_VERSION}] honeypot triggered, dropping submission silently`);
-    return NextResponse.json({ success: true });
+    console.error(`[${ROUTE_VERSION}] honeypot field was filled (log only, not dropped)`);
   }
 
   // Timing check: form filled in < 2.5s is almost certainly a bot.
   if (typeof body.form_duration_ms === "number" && body.form_duration_ms < MIN_FORM_FILL_MS) {
-    console.log(`[${ROUTE_VERSION}] timing check failed (${body.form_duration_ms}ms), dropping`);
-    return NextResponse.json({ success: true });
+    console.error(`[${ROUTE_VERSION}] REJECTED timing check (${body.form_duration_ms}ms)`);
+    return NextResponse.json({ error: NOT_CONFIRMED }, { status: 400 });
   }
 
   // Human verification: checkbox clicked + mouse moved + verified before submit.
@@ -126,12 +130,12 @@ export async function POST(req: NextRequest) {
     typeof body.verified_at_ms !== "number" ||
     body.verified_at_ms <= 0
   ) {
-    console.log(`[${ROUTE_VERSION}] human verification missing/invalid, dropping silently`, {
+    console.error(`[${ROUTE_VERSION}] REJECTED human verification missing or invalid`, {
       human_verified: body.human_verified,
       mouse_events: body.mouse_events,
       verified_at_ms: body.verified_at_ms,
     });
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ error: NOT_CONFIRMED }, { status: 400 });
   }
 
   // Sanity: verification must happen before submission (verified_at_ms is a wall-clock
@@ -140,9 +144,9 @@ export async function POST(req: NextRequest) {
   if (typeof body.form_duration_ms === "number") {
     const submittedAt = Date.now();
     const verifiedAgo = submittedAt - body.verified_at_ms;
-    if (verifiedAgo < 0 || verifiedAgo > body.form_duration_ms + 5000) {
-      console.log(`[${ROUTE_VERSION}] verification timestamp out of window (${verifiedAgo}ms), dropping silently`);
-      return NextResponse.json({ success: true });
+    if (verifiedAgo < -CLOCK_TOLERANCE_MS || verifiedAgo > body.form_duration_ms + CLOCK_TOLERANCE_MS) {
+      console.error(`[${ROUTE_VERSION}] REJECTED verification timestamp out of window (${verifiedAgo}ms)`);
+      return NextResponse.json({ error: NOT_CONFIRMED }, { status: 400 });
     }
   }
 
@@ -150,9 +154,8 @@ export async function POST(req: NextRequest) {
   const locationId = process.env.GHL_LOCATION_ID;
 
   if (!apiKey || !locationId) {
-    console.warn("GHL credentials not configured - logging submission only.");
-    console.log("Form submission:", body);
-    return NextResponse.json({ success: true, mode: "dev" });
+    console.error(`[${ROUTE_VERSION}] GHL credentials not configured, submission NOT saved`);
+    return NextResponse.json({ error: "We could not save your request. Please call (609) 712-2474." }, { status: 503 });
   }
 
   // ── Build GHL contact payload ───────────────────────────────────────────────

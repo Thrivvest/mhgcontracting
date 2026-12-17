@@ -98,10 +98,6 @@ export default function ContactContent() {
   };
 
   const onSubmit = async (data: ContactFormData) => {
-    if (data.website && data.website.trim() !== "") {
-      setStep("done");
-      return;
-    }
     if (verifyState !== "verified") {
       setVerifyError("Please confirm you are not a robot.");
       return;
@@ -122,6 +118,7 @@ export default function ContactContent() {
           timeline: data.timeline,
           message: data.message,
           source: "mhgcon.com Contact Form",
+          website: data.website || "",
           human_verified: true,
           mouse_events: mouseEventsRef.current,
           verified_at_ms: verifiedAtRef.current ?? 0,
@@ -280,6 +277,8 @@ export default function ContactContent() {
                         type="text"
                         tabIndex={-1}
                         autoComplete="off"
+                        data-lpignore="true"
+                        data-1p-ignore="true"
                         {...register("website")}
                       />
                     </div>
