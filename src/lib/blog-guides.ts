@@ -279,7 +279,7 @@ ${housingTable(MERCER_TOWNS, `Housing age near Hamilton (Census ${HOUSING.releas
 <h2>How MHG prices your basement</h2>
 <p>Every basement gets a free in-home estimate:</p>
 ${PROCESS}
-<p>More on <a href="/services/basement-finishing">basement finishing with MHG</a> and <a href="/blog/basement-finishing-ideas">basement ideas</a>.</p>
+<p>More on <a href="/services/basement-finishing">basement finishing in NJ</a> and <a href="/blog/basement-finishing-ideas">basement ideas</a>.</p>
 `,
     faqs: [
       { question: "How much does it cost to finish a basement in NJ?", answer: `No survey publishes a New Jersey-only figure. A basement remodel in the Middle Atlantic region costs about ${money(CVV.basement.jobCost)}, ${CVV_CITE}.` },
