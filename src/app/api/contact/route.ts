@@ -14,6 +14,7 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
+import { vendorPitchReason } from "@/lib/vendor-pitch";
 
 const ROUTE_VERSION = "v5-no-silent-drops-2026-12-17";
 // A submission we will not save is never answered with "success": the visitor sees an error and our phone
@@ -179,6 +180,10 @@ export async function POST(req: NextRequest) {
     customFields.push({ id: process.env.GHL_FIELD_LEAD_SOURCE, field_value: sourceLabel });
   }
 
+  // Vendor pitches are still saved (tagged spam-suspected) but get no opportunity and no alert.
+  const pitchReason = vendorPitchReason(body);
+  if (pitchReason) console.warn(`[${ROUTE_VERSION}] vendor pitch suspected, saved tagged spam-suspected: ${pitchReason}`);
+
   const ghlPayload: Record<string, unknown> = {
     firstName: first_name,
     ...(last_name ? { lastName: last_name } : {}),
@@ -186,7 +191,7 @@ export async function POST(req: NextRequest) {
     phone: normalizePhone(phone),
     locationId,
     source: sourceLabel,
-    tags: buildTags(body.project_type),
+    tags: pitchReason ? [...buildTags(body.project_type), "spam-suspected"] : buildTags(body.project_type),
     customFields,
   };
 
@@ -229,7 +234,7 @@ export async function POST(req: NextRequest) {
   const pipelineId = process.env.GHL_PIPELINE_ID;
   const stageId = process.env.GHL_STAGE_NEW_LEAD_ID;
 
-  if (pipelineId && stageId && contactId) {
+  if (pipelineId && stageId && contactId && !pitchReason) {
     try {
       const oppName = `${[first_name, last_name].filter(Boolean).join(" ")}${body.project_type ? ` - ${body.project_type}` : ""}`;
       const oppRes = await fetch(`${GHL_API_BASE}/opportunities/`, {
@@ -262,7 +267,9 @@ export async function POST(req: NextRequest) {
   // Must be awaited. Vercel's serverless runtime terminates the lambda after the
   // response returns, which kills any unawaited promises before they reach n8n.
   const n8nWebhook = process.env.N8N_WEBHOOK_NEW_LEAD;
-  if (n8nWebhook) {
+  if (pitchReason) {
+    console.log(`[${ROUTE_VERSION}] n8n notification skipped (vendor pitch)`);
+  } else if (n8nWebhook) {
     try {
       const n8nRes = await fetch(n8nWebhook, {
         method: "POST",
