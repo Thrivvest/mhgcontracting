@@ -8,13 +8,13 @@
 const PITCH_DOMAINS = ["scalelogangrowth.com", "arkenwell.com"];
 
 const STRONG_PHRASES: Array<[RegExp, string]> = [
-  [/\bnot a customer\b/i, "not a customer"],
   [/[$]\s*99\s*pilot/i, "dollar pilot offer"],
   [/\bdeal origination\b/i, "deal origination"],
   [/\bi\s+(?:made|built|created)\s+(?:you|your|mhg)\b[^.\n]{0,60}\bads?\b/i, "I made you an ad"],
 ];
 
 const WEAK_PHRASES: RegExp[] = [
+  /\bnot a customer\b/i, // a real prospect can write "I'm not a customer yet", so it needs a second signal
   /\bplease do not call\b/i,
   /\breview engine\b/i,
   /\b(?:lead generation|lead gen|seo services?|marketing services?|marketing agency)\b/i,

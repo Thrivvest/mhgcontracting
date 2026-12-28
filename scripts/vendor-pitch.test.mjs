@@ -18,6 +18,7 @@ const real = [
   { email: "sam@yahoo.com", message: "Need a quote for a kitchen remodel and new siding." },
   { email: "lee@outlook.com", message: "Our reviews of other contractors were mixed. Can MHG do a 3 car garage addition?" },
   { email: "kim@gmail.com", message: "" },
+  { email: "jo@gmail.com", message: "I'm not a customer yet, looking for a quote on a deck" },
 ];
 
 test("vendor pitches are flagged with a reason", () => {

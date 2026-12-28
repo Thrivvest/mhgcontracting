@@ -24,6 +24,7 @@ const CLOCK_TOLERANCE_MS = 120000; // phones run a little fast or slow; never dr
 const GHL_API_BASE = "https://services.leadconnectorhq.com";
 const GHL_API_VERSION = "2021-07-28";
 const UPSERT_ENDPOINT = `${GHL_API_BASE}/contacts/upsert`;
+const CREATE_ENDPOINT = `${GHL_API_BASE}/contacts/`;
 
 interface ContactPayload {
   first_name: string;
@@ -201,12 +202,15 @@ export async function POST(req: NextRequest) {
     Version: GHL_API_VERSION,
   };
 
-  // ── Step 1: Upsert contact in GHL (creates or updates if duplicate) ────────
+  // ── Step 1: Save the contact in GHL ─────────────────────────────────────────
+  // Real leads upsert (creates or updates if duplicate). A suspected pitch is created, never upserted:
+  // an upsert would replace the tags on a real contact that shares the phone or email.
+  const saveEndpoint = pitchReason ? CREATE_ENDPOINT : UPSERT_ENDPOINT;
   let contactId: string;
   try {
-    console.log(`[${ROUTE_VERSION}] GHL upsert → ${UPSERT_ENDPOINT} for ${first_name} ${last_name} (phone: ${normalizePhone(phone)}, email: ${email})`);
+    console.log(`[${ROUTE_VERSION}] GHL ${pitchReason ? "create" : "upsert"} → ${saveEndpoint} for ${first_name} ${last_name} (phone: ${normalizePhone(phone)}, email: ${email})`);
 
-    const res = await fetch(UPSERT_ENDPOINT, {
+    const res = await fetch(saveEndpoint, {
       method: "POST",
       headers,
       body: JSON.stringify(ghlPayload),
