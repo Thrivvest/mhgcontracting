@@ -155,18 +155,32 @@ export const BLOG_POSTS: BlogPost[] = [
   GUIDES["permits-nj"],
   {
     slug: "basement-finishing-ideas",
-    seoTitle: "Basement Finishing Ideas: 12 Ways to Use It | MHG",
-    title: "Basement Finishing Ideas: 12 Ways to Use Your Lower Level",
+    seoTitle: "12 Finished Basement Ideas for NJ Homes | MHG",
+    title: "Basement Finishing Ideas: 12 Finished Basement Layouts for NJ Homes",
     date: "May 11, 2026",
     sources: ["njPermits", "njResidentialCode", "njPermitReview"],
     excerpt: "An unfinished basement is space you already own. Here are 12 ways to use it, and the ceiling, moisture and code questions to settle first.",
-    metaDescription: "12 basement finishing ideas for Central NJ homes: great rooms, gyms, in-law suites and more, plus the NJ ceiling height and egress rules to check first.",
+    metaDescription: "12 finished basement ideas for Central NJ homes, from great rooms to in-law suites, with the NJ ceiling height, egress and permit rules each one triggers.",
     category: "Basement",
     readTime: "8 min read",
     content: `
 <p>If you own a home in Central NJ with an unfinished basement, you are sitting on space you already own. Finishing it avoids a new foundation and roof, which is why it usually costs less than an addition of the same size. The <a href="/blog/basement-finishing-cost">basement finishing cost guide</a> has the published numbers.</p>
 
-<p>The question is not whether to finish it. The question is what to put in it. Here are 12 layouts, starting with the ones families use every day, not the ones that look good in a listing and then sit empty.</p>
+<p><strong>The 12 finished basement ideas below are a family great room, a home theater, a gym, an in-law suite, a home office, a playroom, a wet bar, a music room, a guest suite, a wine cellar, a workshop and organized storage. In New Jersey every one of them needs a 7-foot ceiling, and any layout with a bedroom also needs an emergency escape opening (International Residential Code, New Jersey edition, R305 and R310).</strong></p>
+
+<p>The question is not whether to finish it. The question is what to put in it. The layouts start with the ones families use every day, not the ones that look good in a listing and then sit empty.</p>
+
+<h2>What each idea adds to the permit</h2>
+
+<p>Finishing a basement needs a construction permit in New Jersey whatever goes in it (N.J.A.C. 5:23-2.14). What changes with the layout is how much of the code applies:</p>
+
+<ul>
+<li><strong>Great room, theater, gym, office, playroom, music room, workshop:</strong> habitable space, so the 7-foot ceiling rule applies, with beams and ducts allowed down to 6 feet 4 inches (R305).</li>
+<li><strong>In-law suite or guest suite:</strong> the same ceiling rule, plus an emergency escape opening for the bedroom (R310) and plumbing work for the bathroom.</li>
+<li><strong>Wet bar or kitchenette:</strong> plumbing work on top of the framing and wiring.</li>
+</ul>
+
+<p>One MHG basement combined four of these: the <a href="/portfolio/entertainment-basement-suite">entertainment basement suite</a> in the portfolio has a home theater, a wet bar, a game area and a guest bedroom with its own bathroom.</p>
 
 <h2>1. Family great room with media zone</h2>
 
@@ -230,7 +244,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Three things determine what is possible in your basement.</p>
 
-<p><strong>Ceiling height.</strong> Anything below 7 feet 6 inches starts to feel cramped. Below 7 feet limits what you can build comfortably.</p>
+<p><strong>Ceiling height.</strong> Measure it first. The New Jersey edition of the International Residential Code sets 7 feet as the minimum for habitable space, with beams and ducts allowed down to 6 feet 4 inches (R305).</p>
 
 <p><strong>Moisture.</strong> If your basement has any water issues, those get solved before any finishing happens. Sump pump, exterior waterproofing, interior French drain, or a vapor barrier system depending on the source. Finishing over a wet basement is throwing money away.</p>
 
@@ -248,6 +262,24 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>If you want help thinking through what would actually work in your home, call <a href="tel:+16097122474">(609) 712-2474</a> or <a href="/contact">request a free in-home consultation</a>. To see finished basements, browse the <a href="/portfolio">portfolio</a>. For cost details, read the <a href="/blog/basement-finishing-cost">basement finishing cost guide</a>.</p>
 `,
+    faqs: [
+      {
+        question: "What can I do with a finished basement?",
+        answer: "The 12 layouts in this guide are a family great room, a home theater, a gym, an in-law suite, a home office, a playroom, a wet bar, a music room, a guest suite, a wine cellar, a workshop and organized storage.",
+      },
+      {
+        question: "How high does a basement ceiling have to be to finish it in NJ?",
+        answer: "The New Jersey edition of the International Residential Code requires a ceiling at least 7 feet high in habitable space, with beams and ducts allowed down to 6 feet 4 inches (R305).",
+      },
+      {
+        question: "Can I put a bedroom in a finished basement in New Jersey?",
+        answer: "Yes, if it has an emergency escape opening. The New Jersey edition of the International Residential Code requires one for a basement bedroom (R310).",
+      },
+      {
+        question: "Do I need a permit to finish a basement in NJ?",
+        answer: "Yes. Finishing a basement means framing, wiring and usually plumbing, so it needs a construction permit (N.J.A.C. 5:23-2.14). The construction office has 20 business days to act on a complete application (N.J.A.C. 5:23-2.16).",
+      },
+    ],
   },
   GUIDES["kitchen-renovation-timeline-nj"],
   GUIDES["home-additions-cost-mercer-county-nj"],
