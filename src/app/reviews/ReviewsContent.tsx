@@ -41,14 +41,13 @@ function StarRow({ rating }: { rating: number }) {
   );
 }
 
-function timeAgo(iso: string): string {
-  const now = new Date();
+// Month and year in UTC, so the prerendered page and the browser always print the same text.
+// A relative "X months ago" label changes after the build and breaks hydration.
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function reviewMonth(iso: string): string {
   const then = new Date(iso);
-  const months = (now.getFullYear() - then.getFullYear()) * 12 + (now.getMonth() - then.getMonth());
-  if (months < 1) return "this month";
-  if (months < 12) return `${months} month${months === 1 ? "" : "s"} ago`;
-  const years = Math.floor(months / 12);
-  return `${years} year${years === 1 ? "" : "s"} ago`;
+  if (Number.isNaN(then.getTime())) return "";
+  return `${MONTHS[then.getUTCMonth()]} ${then.getUTCFullYear()}`;
 }
 
 export default function ReviewsContent({ reviews, totalReviews, starAvg }: Props) {
@@ -138,7 +137,7 @@ export default function ReviewsContent({ reviews, totalReviews, starAvg }: Props
                 <article className="border border-border rounded-2xl p-6 md:p-8 h-full flex flex-col bg-white/[0.01]">
                   <div className="flex items-center justify-between mb-4">
                     <StarRow rating={r.rating} />
-                    <span className="font-body text-xs text-text-secondary">{timeAgo(r.time_created)}</span>
+                    <span className="font-body text-xs text-text-secondary">{reviewMonth(r.time_created)}</span>
                   </div>
                   <p className="font-body text-text-primary text-base leading-relaxed flex-1 whitespace-pre-line">
                     {r.text}
