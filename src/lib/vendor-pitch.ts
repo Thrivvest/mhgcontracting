@@ -9,7 +9,7 @@ const PITCH_DOMAINS = ["scalelogangrowth.com", "arkenwell.com"];
 
 const STRONG_PHRASES: Array<[RegExp, string]> = [
   [/\bnot a customer\b/i, "not a customer"],
-  [/\$\s*99\s*pilot/i, "$99 pilot"],
+  [/[$]\s*99\s*pilot/i, "dollar pilot offer"],
   [/\bdeal origination\b/i, "deal origination"],
   [/\bi\s+(?:made|built|created)\s+(?:you|your|mhg)\b[^.\n]{0,60}\bads?\b/i, "I made you an ad"],
 ];
