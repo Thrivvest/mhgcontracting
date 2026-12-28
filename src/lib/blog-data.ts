@@ -204,6 +204,8 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Build the wet bar as a coffee and beverage station, not just an evening bar. A small sink, an undercounter beverage fridge, an espresso machine, glassware storage, and counter space. It serves coffee in the morning and bourbon at night. Used twice a day instead of twice a year.</p>
 
+<figure><img src="/images/projects/basement-01.jpg" alt="Basement wet bar with dark cabinets, glass-front upper cabinets, a stone countertop, a sink and a tile floor, finished by MHG Contracting" width="1536" height="2048" loading="lazy" style="max-width:100%;height:auto;max-height:560px" /><figcaption>A wet bar from an MHG basement finishing project: a sink, glass-front upper cabinets, a stone countertop and a tile floor.</figcaption></figure>
+
 <p>Skip the full undercounter ice maker. Almost nobody uses them. A countertop ice maker or your kitchen freezer handles the rare actual bar-night need.</p>
 
 <h2>8. Music or band room</h2>
@@ -238,7 +240,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Permits and code in NJ</h2>
 
-<p>Finishing a basement means framing, wiring and usually plumbing, so it needs a construction permit (N.J.A.C. 5:23-2.14). Under the New Jersey edition of the International Residential Code, habitable space needs a ceiling at least 7 feet high, with beams and ducts allowed down to 6 feet 4 inches (R305), and a basement bedroom needs an emergency escape opening (R310). The construction office has 20 business days to act on a complete permit application (N.J.A.C. 5:23-2.16).</p>
+<p>Finishing a basement means framing, wiring and usually plumbing, so it needs a construction permit (N.J.A.C. 5:23-2.14). Under the New Jersey edition of the International Residential Code, habitable space needs a ceiling at least 7 feet high, with beams and ducts allowed down to 6 feet 4 inches (R305), and bathrooms and laundry rooms need at least 6 feet 8 inches (R305.1). A basement bedroom needs an emergency escape and rescue opening (R310.1) with a net clear opening of at least 5.7 square feet, at least 24 inches high and at least 20 inches wide (R310.2.1 and R310.2.2); the code allows 5 square feet for a grade-floor opening. That is why the in-law suite and guest suite above start with the window, not the furniture. The construction office has 20 business days to act on a complete permit application (N.J.A.C. 5:23-2.16).</p>
 
 <h2>Picking the right idea for your family</h2>
 
@@ -246,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Start from how your family actually lives and work backward. The best basements start with a homeowner who can say, in concrete detail, what they plan to do down there on a Tuesday night.</p>
 
-<p>If you want help thinking through what would actually work in your home, call <a href="tel:+16097122474">(609) 712-2474</a> or <a href="/contact">request a free in-home consultation</a>. To see finished basements, browse the <a href="/portfolio">portfolio</a>. For cost details, read the <a href="/blog/basement-finishing-cost">basement finishing cost guide</a>.</p>
+<p>If you want help thinking through what would actually work in your home, call <a href="tel:+16097122474">(609) 712-2474</a> or <a href="/contact">request a free in-home consultation</a>. To see finished basements, browse the <a href="/portfolio">portfolio</a>. For cost details, read the <a href="/blog/basement-finishing-cost">basement finishing cost guide</a>. To see how MHG runs a basement project from estimate to finish, see <a href="/services/basement-finishing">basement finishing in NJ</a>.</p>
 `,
   },
   GUIDES["kitchen-renovation-timeline-nj"],
